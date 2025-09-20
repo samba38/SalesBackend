@@ -4,7 +4,6 @@ const app=express()
 const {open}=require('sqlite')
 const sqlite3=require('sqlite3')
 const cors=require('cors')
-const { request } = require('http')
 app.use(express.json())
 app.use(cors()) 
 
@@ -48,7 +47,7 @@ app.get('/customers/:id', async (request, response) =>{
 })
 
 
-// ---------------------- Products ----------------------
+// ---------------------- Products -------------------
 app.get('/products/', async (request, response) =>{
   const selectQuery=`
    SELECT * FROM Products ORDER BY id;
